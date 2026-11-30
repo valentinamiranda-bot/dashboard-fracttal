@@ -149,13 +149,13 @@ def generar_dashboard_html():
     json_ot = json.dumps(df_ot.to_dict(orient="records"), ensure_ascii=False)
     json_tareas = json.dumps(df_tareas.to_dict(orient="records"), ensure_ascii=False)
 
-try:
+    try:
         from zoneinfo import ZoneInfo
         ahora_chile = datetime.now(ZoneInfo("America/Santiago"))
     except Exception:
         ahora_chile = datetime.now()
     fecha_actualizacion = ahora_chile.strftime("%d/%m/%Y a las %H:%M hrs")
-    
+
     html_content = f"""<!DOCTYPE html>
 <html lang="es">
 <head>
