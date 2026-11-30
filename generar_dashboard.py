@@ -501,16 +501,22 @@ try:
             periodicidad: getFieldVal(ot.tasks_log_types_description, null, "Sin Periodicidad")
         }}));
 
-        function populateCheckboxes(containerId, set, labelAll, isDate = false) {{
+        function populateCheckboxes(containerId, set, labelAll, isDate = false, defaultVal = null) {{
             const container = document.getElementById(containerId);
+            const sortedVals = [...set].sort();
+            
+            // Verifica si el valor por defecto existe en los datos (ignora mayúsculas/minúsculas)
+            const hasDefault = defaultVal && sortedVals.some(v => v.toLowerCase() === defaultVal.toLowerCase());
+            
             let html = `<label class="block cursor-pointer hover:bg-blue-50 p-1 rounded font-semibold text-blue-700">
-                <input type="checkbox" value="ALL" checked class="mr-2" onchange="handleCheckboxChange('${{containerId}}', 'ALL')">${{labelAll}}
+                <input type="checkbox" value="ALL" ${{hasDefault ? '' : 'checked'}} class="mr-2" onchange="handleCheckboxChange('${{containerId}}', 'ALL')">${{labelAll}}
             </label>`;
             
-            [...set].sort().forEach(val => {{
+            sortedVals.forEach(val => {{
                 const displayLabel = isDate ? formatMonthYearLabel(val) : val;
+                const isChecked = hasDefault && val.toLowerCase() === defaultVal.toLowerCase() ? 'checked' : '';
                 html += `<label class="block cursor-pointer hover:bg-gray-100 p-1 rounded text-gray-700">
-                    <input type="checkbox" value="${{val}}" class="mr-2" onchange="handleCheckboxChange('${{containerId}}', '${{val}}')">${{displayLabel}}
+                    <input type="checkbox" value="${{val}}" ${{isChecked}} class="mr-2" onchange="handleCheckboxChange('${{containerId}}', '${{val}}')">${{displayLabel}}
                 </label>`;
             }});
             container.innerHTML = html;
@@ -542,9 +548,9 @@ try:
             const dates = new Set([...dataTareas.map(d=>d.mes_ano), ...dataOTs.map(d=>d.mes_ano)]);
             
             populateCheckboxes('mallFilter', malls, 'Todos los Malls');
-            populateCheckboxes('typeFilter', types, 'Todos los Tipos');
+            populateCheckboxes('typeFilter', types, 'Todos los Tipos', false, 'PREVENTIVO');
             populateCheckboxes('espFilter', esps, 'Todas las Especialidades');
-            populateCheckboxes('dateFilter', dates, 'Todas las Fechas', true);
+            populateCheckboxes('dateFilter', dates, 'Todas las Fechas', true, '2026-11');
         }}
 
         function renderMatrix() {{
