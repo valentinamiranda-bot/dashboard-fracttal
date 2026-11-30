@@ -25,20 +25,11 @@ timestamp_actual = datetime.now().strftime("%Y-%m-%d_%H-%M")
 RUTA_HISTORIAL_HTML = os.path.join(
     CARPETA_HISTORIAL, f"Dashboard_{timestamp_actual}.html"
 )
-OUTPUT_HTML_PRINCIPAL = os.path.join(DIRECTORIO_ACTUAL, "dashboard.html")
+OUTPUT_HTML_PRINCIPAL = os.path.join(DIRECTORIO_ACTUAL, "index.html")
 
 # Credenciales de API Fracttal
-CLIENT_ID = "427WctwUIrHHcXjCIQ"
-CLIENT_SECRET = "ncbeafVgsUTYK6dDP4dhCtbD8jOM2ugr"
-
-# CREDENCIALES PERU
-# CLIENT_ID = "F37f3PRTNhwnBx3Ue0"
-# CLIENT_SECRET = "oJgWd1oPOAW54WneCkFDp85bWmnYTGuv"
-
-# CREDENCIALES COLOMBIA
-# CLIENT_ID = "QtrvRd4jaXBIdmQtRA"
-# CLIENT_SECRET = "p5iNy06gpIHOg8Z26odb5C04YJEGImWe"
-
+CLIENT_ID = os.environ.get("FRACTTAL_CLIENT_ID")
+CLIENT_SECRET = os.environ.get("FRACTTAL_CLIENT_SECRET")
 
 URL_TOKEN = "https://app.fracttal.com/oauth/token"
 URL_ORDENES = "https://app.fracttal.com/api/work_orders"
