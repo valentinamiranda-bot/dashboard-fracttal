@@ -245,13 +245,13 @@ def generar_dashboard_html():
             </div>
 
             <!-- Pendientes -->
-            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border-yellow-400 relative">
+            <div class="bg-white p-4 rounded-xl shadow-sm border-t-4 border--400 relative">
                 <div class="flex justify-between items-start">
                     <p class="text-[10px] text-gray-500 font-bold uppercase">Pendientes</p>
                     <div class="flex items-center gap-1.5">
                         <i class="fa-solid fa-triangle-exclamation text-gray-300 text-lg"></i>
                         <div class="relative group">
-                            <i class="fa-solid fa-circle-info text-gray-400 hover:text-yellow-600 text-xs cursor-help transition-colors"></i>
+                            <i class="fa-solid fa-circle-info text-gray-400 hover:text--600 text-xs cursor-help transition-colors"></i>
                             <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute right-0 top-6 z-50 w-56 p-2.5 bg-gray-800 text-white text-[11px] leading-snug rounded-lg shadow-lg pointer-events-none font-normal normal-case">
                                 Tareas sin OT asignada + Tareas "Sin iniciar" dentro de cualquier OT.
                             </div>
@@ -259,8 +259,8 @@ def generar_dashboard_html():
                     </div>
                 </div>
                 <div class="flex items-baseline gap-2 mt-1">
-                    <h2 class="text-3xl font-bold text-yellow-600" id="kpi-pendientes-pct">0%</h2>
-                    <span class="text-sm font-semibold text-yellow-700 bg-yellow-50 px-2 py-0.5 rounded" id="kpi-pendientes">0</span>
+                    <h2 class="text-3xl font-bold text--600" id="kpi-pendientes-pct">0%</h2>
+                    <span class="text-sm font-semibold text--700 bg--50 px-2 py-0.5 rounded" id="kpi-pendientes">0</span>
                 </div>
             </div>
 
@@ -375,14 +375,14 @@ def generar_dashboard_html():
 
         <!-- RANKING DETALLADO -->
         <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 mb-6 overflow-x-auto">
-            <h3 class="font-bold text-gray-700 mb-4"><i class="fa-solid fa-trophy mr-2 text-yellow-500"></i>Desglose y Ranking por Mall</h3>
+            <h3 class="font-bold text-gray-700 mb-4"><i class="fa-solid fa-trophy mr-2 text--500"></i>Desglose y Ranking por Mall</h3>
             <table class="min-w-full text-sm text-center border-collapse">
                 <thead class="bg-gray-50 text-gray-600 uppercase text-xs">
                     <tr>
                         <th class="p-3 text-left">Mall</th>
                         <th class="p-3">Total</th>
-                        <th class="p-3 text-orange-600">Pendientes</th>
-                        <th class="p-3 text-yellow-600">En Proceso</th>
+                        <th class="p-3 text-yellow-600">Pendientes</th>
+                        <th class="p-3 text-orange-600">En Proceso</th>
                         <th class="p-3 text-purple-600">Revisión</th>
                         <th class="p-3 text-green-600">Finalizadas</th>
                         <th class="p-3 text-red-600">Canceladas</th>
