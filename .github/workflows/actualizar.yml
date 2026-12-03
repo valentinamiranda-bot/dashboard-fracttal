@@ -2,8 +2,12 @@ name: Actualizar Dashboard Fracttal
 
 on:
   schedule:
-    - cron: '12 */3 * * *' # Se ejecuta cada 6 horas (00:00 y 12:00 UTC)
-  workflow_dispatch:       # Permite ejecutarlo manualmente cuando quieras
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: actualizar-dashboard
+  cancel-in-progress: true
 
 permissions:
   contents: write
@@ -42,7 +46,10 @@ jobs:
         run: |
           git config --global user.name "GitHub Actions"
           git config --global user.email "actions@github.com"
+          cp index.html /tmp/index.html
+          git checkout -- index.html || true
+          git pull --rebase
+          cp /tmp/index.html index.html
           git add index.html
           git commit -m "Actualización automática del dashboard" || exit 0
-          git pull --rebase --autostash
           git push
